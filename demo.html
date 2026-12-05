@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Design System</title>
+<link rel="stylesheet" href="tools.css">
+<style>
+  /* Demo-only layout helpers */
+  .demo-section { scroll-margin-top: 16px; }
+  .demo-section > h2 { margin-bottom: var(--jt-space-100); }
+  .demo-section > .jt-muted { margin: 0 0 var(--jt-space-400); }
+  .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--jt-space-200); }
+  .demo-swatch { border: 1px solid var(--jt-border); border-radius: var(--jt-radius-md); overflow: hidden; background: var(--jt-surface); font-size: var(--jt-text-sm); }
+  .demo-swatch i { display: block; height: 44px; border-bottom: 1px solid var(--jt-border); }
+  .demo-swatch span { display: block; padding: 6px 8px; font-family: var(--jt-font-mono); font-size: 11px; color: var(--jt-text-muted); }
+  .demo-nav { display: flex; flex-wrap: wrap; gap: var(--jt-space-150); }
+  .demo-type > * { margin: 0 0 var(--jt-space-200) !important; }
+</style>
+</head>
+<body class="jt">
+<main class="jt-page jt-stack--lg jt-stack">
+
+  <header class="jt-header" style="margin-bottom:0">
+    <div class="jt-header__text">
+      <p class="jt-header__eyebrow">Internal tools</p>
+      <h1 class="jt-header__title">Tool Design System</h1>
+      <p class="jt-header__subtitle">One stylesheet, <code>tools.css</code>, so every internal tool looks like Junction. This page shows every component.</p>
+    </div>
+    <div class="jt-header__actions">
+      <div class="jt-tabs" role="tablist" aria-label="Theme" style="margin:0;border:0">
+        <button class="jt-tab" role="tab" data-theme-set="auto">Auto</button>
+        <button class="jt-tab" role="tab" data-theme-set="light">Light</button>
+        <button class="jt-tab" role="tab" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="demo-nav" aria-label="Sections">
+    <a class="jt-chip" href="#tokens">Tokens</a><a class="jt-chip" href="#type">Type</a>
+    <a class="jt-chip" href="#header">Page header</a><a class="jt-chip" href="#buttons">Buttons</a>
+    <a class="jt-chip" href="#cards">Cards</a><a class="jt-chip" href="#forms">Inputs</a>
+    <a class="jt-chip" href="#drop">File drop zone</a><a class="jt-chip" href="#tables">Table</a>
+    <a class="jt-chip" href="#tags">Tags, badges, chips</a><a class="jt-chip" href="#alerts">Alerts</a>
+    <a class="jt-chip" href="#tabs">Tabs</a><a class="jt-chip" href="#extras">Extras</a>
+  </nav>
+
+  <!-- Tokens -->
+  <section class="demo-section" id="tokens">
+    <h2>Colour tokens</h2>
+    <p class="jt-muted">Use the semantic <code>--jt-*</code> variables, never hex, so dark mode works for free.</p>
+    <div class="demo-swatches" id="swatches"></div>
+  </section>
+
+  <!-- Type -->
+  <section class="demo-section" id="type">
+    <h2>Type</h2>
+    <p class="jt-muted">Roboto from Google Fonts; the system font when offline. Body is 14px.</p>
+    <div class="jt-card demo-type">
+      <h1>Page title, 32px</h1>
+      <h2>Section title, 24px</h2>
+      <h3>Card title, 18px</h3>
+      <h4>Small title, 16px</h4>
+      <p>Body text, 14px. Use sentence case for labels and verbs for buttons. <a href="#type">Links are blue</a>, and <code>inline code</code> sits on a muted ground.</p>
+      <p class="jt-small jt-muted">Small muted text, 13px, for hints and metadata.</p>
+      <p class="jt-section-title">Section label</p>
+    </div>
+  </section>
+
+  <!-- Page header -->
+  <section class="demo-section" id="header">
+    <h2>Page header</h2>
+    <p class="jt-muted"><code>.jt-header</code> with an optional eyebrow, a subtitle and actions on the right.</p>
+    <div class="jt-card">
+      <header class="jt-header" style="margin:0;padding-bottom:var(--jt-space-400)">
+        <div class="jt-header__text">
+          <p class="jt-header__eyebrow">Converters</p>
+          <h1 class="jt-header__title">Word → Learnosity JSON</h1>
+          <p class="jt-header__subtitle">Paste Word content and get question JSON for MCQ, fill in the blank and dropdown items.</p>
+        </div>
+        <div class="jt-header__actions">
+          <button class="jt-btn">Clear</button>
+          <button class="jt-btn jt-btn--primary">Convert</button>
+        </div>
+      </header>
+    </div>
+  </section>
+
+  <!-- Buttons -->
+  <section class="demo-section" id="buttons">
+    <h2>Buttons</h2>
+    <p class="jt-muted">One primary per screen. Teal fill with dark teal text, as in Junction.</p>
+    <div class="jt-card jt-stack">
+      <div class="jt-row">
+        <button class="jt-btn jt-btn--primary">Primary</button>
+        <button class="jt-btn">Secondary</button>
+        <button class="jt-btn jt-btn--tertiary">Tertiary</button>
+        <button class="jt-btn jt-btn--ghost">Ghost</button>
+        <button class="jt-btn jt-btn--danger">Delete</button>
+        <button class="jt-btn jt-btn--primary" disabled>Disabled</button>
+      </div>
+      <div class="jt-row">
+        <button class="jt-btn jt-btn--primary jt-btn--sm">Small primary</button>
+        <button class="jt-btn jt-btn--sm">Small</button>
+        <button class="jt-btn jt-btn--sm" id="copy-demo">Copy command</button>
+        <a class="jt-btn jt-btn--sm" href="#buttons">Link as button</a>
+        <button class="jt-btn jt-btn--icon jt-btn--sm" aria-label="Settings">⚙</button>
+        <button class="jt-btn jt-btn--lg jt-btn--primary">Large</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards -->
+  <section class="demo-section" id="cards">
+    <h2>Cards</h2>
+    <p class="jt-muted">White on the grey page ground, 12px corners, a 1px border.</p>
+    <div class="jt-grid">
+      <article class="jt-card">
+        <h3 class="jt-card__title">Lingro → Canvas importer</h3>
+        <p class="jt-card__meta">Fills a Canvas gradebook with matching Junction scores.</p>
+        <div class="jt-tags"><span class="jt-badge jt-badge--warning">Lingro only</span><span class="jt-tag">Shared</span><span class="jt-tag">Desktop HTML</span></div>
+        <div class="jt-card__footer"><a class="jt-btn jt-btn--primary jt-btn--sm" href="#cards">Open</a><button class="jt-btn jt-btn--sm">Edit</button></div>
+      </article>
+      <a class="jt-card jt-card--link" href="#cards">
+        <h3 class="jt-card__title">Clickable card</h3>
+        <p class="jt-card__meta"><code>.jt-card--link</code> lifts on hover.</p>
+      </a>
+      <div class="jt-card jt-card--sunken">
+        <h3 class="jt-card__title">Sunken card</h3>
+        <p class="jt-card__meta">For secondary panels and output areas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Forms -->
+  <section class="demo-section" id="forms">
+    <h2>Inputs</h2>
+    <p class="jt-muted">Wrap each control in <code>.jt-field</code> with a <code>.jt-label</code>; add <code>aria-invalid="true"</code> and a <code>.jt-error</code> for errors.</p>
+    <div class="jt-card jt-stack">
+      <div class="jt-form-grid">
+        <div class="jt-field">
+          <label class="jt-label" for="f1">Course name <span class="jt-req">*</span></label>
+          <input class="jt-input" id="f1" placeholder="e.g. Spanish 101">
+          <p class="jt-hint">As it appears in Canvas.</p>
+        </div>
+        <div class="jt-field">
+          <label class="jt-label" for="f2">Partner</label>
+          <select class="jt-select" id="f2"><option>Lingro</option><option>Cambridge University Press</option><option>weSign</option></select>
+        </div>
+        <div class="jt-field">
+          <label class="jt-label" for="f3">Course ID</label>
+          <input class="jt-input" id="f3" value="abc" aria-invalid="true" aria-describedby="f3e">
+          <p class="jt-error" id="f3e">Course IDs are 24 characters.</p>
+        </div>
+        <div class="jt-field">
+          <label class="jt-label" for="f4">Disabled</label>
+          <input class="jt-input" id="f4" value="Read only" disabled>
+        </div>
+      </div>
+      <div class="jt-field">
+        <label class="jt-label" for="f5">Search</label>
+        <input class="jt-input jt-input--search" id="f5" type="search" placeholder="Search tools">
+      </div>
+      <div class="jt-field">
+        <label class="jt-label" for="f6">Paste Word content</label>
+        <textarea class="jt-textarea" id="f6" placeholder="Paste here…"></textarea>
+      </div>
+      <div class="jt-field">
+        <label class="jt-label" for="f7">Output JSON</label>
+        <textarea class="jt-textarea jt-textarea--code" id="f7">{ "type": "mcq", "stimulus": "Which is a noun?" }</textarea>
+      </div>
+      <div class="jt-row" style="gap:var(--jt-space-500)">
+        <label class="jt-check"><input type="checkbox" checked> Include answer key</label>
+        <label class="jt-check"><input type="checkbox"> Shuffle options</label>
+        <label class="jt-check"><input type="radio" name="r" checked> CSV</label>
+        <label class="jt-check"><input type="radio" name="r"> JSON</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drop zone -->
+  <section class="demo-section" id="drop">
+    <h2>File drop zone</h2>
+    <p class="jt-muted">A real file input inside a label: click or drop. Add <code>is-dragover</code> while dragging and <code>is-filled</code> once a file is chosen (snippet in the README).</p>
+    <div class="jt-grid" style="--jt-grid-min:260px">
+      <label class="jt-drop" data-drop>
+        <input type="file" accept=".csv">
+        <span class="jt-drop__icon" aria-hidden="true">↑</span>
+        <p class="jt-drop__title">Canvas gradebook CSV</p>
+        <p class="jt-drop__hint">Drop a file here or click to choose</p>
+      </label>
+      <label class="jt-drop is-dragover">
+        <input type="file" tabindex="-1">
+        <span class="jt-drop__icon" aria-hidden="true">↑</span>
+        <p class="jt-drop__title">While dragging</p>
+        <p class="jt-drop__hint">.is-dragover</p>
+      </label>
+      <label class="jt-drop is-filled">
+        <input type="file" tabindex="-1">
+        <span class="jt-drop__icon" aria-hidden="true">✓</span>
+        <p class="jt-drop__title">junction-grades.csv</p>
+        <p class="jt-drop__hint">142 rows · click to replace</p>
+      </label>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="demo-section" id="tables">
+    <h2>Table</h2>
+    <p class="jt-muted">Wrap in <code>.jt-table-wrap</code> for the border and horizontal scroll. Numbers right-aligned with <code>.jt-num</code>.</p>
+    <div class="jt-table-wrap">
+      <table class="jt-table">
+        <thead><tr><th>Student</th><th>Course</th><th class="jt-num">Score</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Ana Ruiz</td><td>Spanish 101</td><td class="jt-num">92</td><td><span class="jt-badge jt-badge--success">Matched</span></td></tr>
+          <tr class="is-selected"><td>Ben Okafor</td><td>Spanish 101</td><td class="jt-num">78</td><td><span class="jt-badge jt-badge--info">Selected</span></td></tr>
+          <tr><td>Chen Li</td><td>Spanish 102</td><td class="jt-num">—</td><td><span class="jt-badge jt-badge--warning">No score</span></td></tr>
+          <tr><td>Dana Park</td><td>—</td><td class="jt-num">—</td><td><span class="jt-badge jt-badge--danger">Not in Canvas</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tags -->
+  <section class="demo-section" id="tags">
+    <h2>Tags, badges and chips</h2>
+    <p class="jt-muted">Tag: a neutral label. Badge: a status with a dot and a word (never colour alone). Chip: a toggle filter.</p>
+    <div class="jt-card jt-stack">
+      <div class="jt-tags"><span class="jt-tag">Desktop HTML</span><span class="jt-tag">Uses AI</span><span class="jt-tag jt-tag--outline">Outline tag</span></div>
+      <div class="jt-tags">
+        <span class="jt-badge jt-badge--brand">Live</span><span class="jt-badge jt-badge--info">Work in progress</span>
+        <span class="jt-badge jt-badge--success">Ready</span><span class="jt-badge jt-badge--warning">Confirm</span>
+        <span class="jt-badge jt-badge--danger">Link missing</span><span class="jt-badge">Neutral</span>
+      </div>
+      <div class="jt-row" id="chip-demo">
+        <span class="jt-small jt-muted">Who</span>
+        <button class="jt-chip" aria-pressed="true">Shared</button>
+        <button class="jt-chip" aria-pressed="false">Just me</button>
+        <button class="jt-chip" aria-pressed="false">Uses AI</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alerts -->
+  <section class="demo-section" id="alerts">
+    <h2>Alerts</h2>
+    <p class="jt-muted">Each alert has an icon letter and a title, so it reads without colour.</p>
+    <div class="jt-stack--sm jt-stack">
+      <div class="jt-alert" role="status"><span class="jt-alert__icon">i</span><div class="jt-alert__body"><p class="jt-alert__title">Heads up</p><p>Studio runs locally. Start it with <code>yarn studio</code>.</p></div></div>
+      <div class="jt-alert jt-alert--success" role="status"><span class="jt-alert__icon">✓</span><div class="jt-alert__body"><p class="jt-alert__title">Exported</p><p>142 grades written to canvas-import.csv.</p></div></div>
+      <div class="jt-alert jt-alert--warning" role="status"><span class="jt-alert__icon">!</span><div class="jt-alert__body"><p class="jt-alert__title">3 students have no score</p><p>They'll be left blank in the Canvas file.</p></div></div>
+      <div class="jt-alert jt-alert--danger" role="alert"><span class="jt-alert__icon">×</span><div class="jt-alert__body"><p class="jt-alert__title">Couldn't read the file</p><p>Expected a CSV with a "Student" column. <a href="#alerts">See the format</a>.</p></div></div>
+      <div class="jt-alert jt-alert--neutral"><span class="jt-alert__icon">i</span><div class="jt-alert__body"><p>Neutral note for less urgent context.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="demo-section" id="tabs">
+    <h2>Tabs</h2>
+    <p class="jt-muted">Buttons with <code>role="tab"</code> and <code>aria-selected</code>; the active tab gets a teal bar.</p>
+    <div class="jt-card">
+      <div class="jt-tabs" role="tablist" id="tab-demo">
+        <button class="jt-tab" role="tab" aria-selected="true" aria-controls="p1">MCQ <span class="jt-tab__count">12</span></button>
+        <button class="jt-tab" role="tab" aria-selected="false" aria-controls="p2">Fill in the blank</button>
+        <button class="jt-tab" role="tab" aria-selected="false" aria-controls="p3">Dropdown</button>
+      </div>
+      <div class="jt-tabpanel" id="p1" role="tabpanel"><p class="jt-muted" style="margin:0">Multiple-choice options go here.</p></div>
+      <div class="jt-tabpanel" id="p2" role="tabpanel" hidden><p class="jt-muted" style="margin:0">Fill-in-the-blank settings.</p></div>
+      <div class="jt-tabpanel" id="p3" role="tabpanel" hidden><p class="jt-muted" style="margin:0">Dropdown settings.</p></div>
+    </div>
+  </section>
+
+  <!-- Extras -->
+  <section class="demo-section" id="extras">
+    <h2>Extras</h2>
+    <p class="jt-muted">Note, key–value list, progress bar, empty state and footer.</p>
+    <div class="jt-grid">
+      <div class="jt-card">
+        <p class="jt-note">Runs locally on port 5000. See <code>RUNBOOK.md</code>.</p>
+        <dl class="jt-kv"><dt>Rows</dt><dd>142</dd><dt>Matched</dt><dd>138</dd><dt>Updated</dt><dd>Dec 5, 2026</dd></dl>
+        <div class="jt-progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span style="width:72%"></span></div>
+      </div>
+      <div class="jt-empty">No tools match.</div>
+    </div>
+  </section>
+
+  <footer class="jt-footer">tools.css v1.0 · Junction look · edit tokens at the top of the file.</footer>
+</main>
+
+<script>
+  // Theme switch (demo only): auto follows the OS; light/dark set data-theme on <html>.
+  const root = document.documentElement;
+  const themeTabs = document.querySelectorAll("[data-theme-set]");
+  function setTheme(t) {
+    if (t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
+    themeTabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.themeSet === t)));
+    try { localStorage.setItem("jt-demo-theme", t); } catch (e) {}
+    drawSwatches();
+  }
+  themeTabs.forEach((b) => b.onclick = () => setTheme(b.dataset.themeSet));
+
+  // Swatches read the live token values, so they show the current theme.
+  const TOKENS = ["bg","surface","surface-sunken","surface-muted","text","text-2","text-muted","text-disabled","border","border-strong",
+    "accent","on-accent","accent-text","accent-soft","link","focus","teal","magenta",
+    "info-bg","info-fg","success-bg","success-fg","warning-bg","warning-fg","danger-bg","danger-fg","danger"];
+  function drawSwatches() {
+    const cs = getComputedStyle(root);
+    document.getElementById("swatches").innerHTML = TOKENS.map((t) => {
+      const v = cs.getPropertyValue("--jt-" + t).trim();
+      return `<div class="demo-swatch"><i style="background:${v}"></i><span>--jt-${t}<br>${v}</span></div>`;
+    }).join("");
+  }
+  let saved = "auto"; try { saved = localStorage.getItem("jt-demo-theme") || "auto"; } catch (e) {}
+  setTheme(saved);
+
+  // Tabs
+  const tabs = document.querySelectorAll("#tab-demo .jt-tab");
+  tabs.forEach((t) => t.onclick = () => tabs.forEach((x) => {
+    const on = x === t; x.setAttribute("aria-selected", String(on));
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  }));
+
+  // Chips
+  document.querySelectorAll("#chip-demo .jt-chip").forEach((c) =>
+    c.onclick = () => c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")));
+
+  // Copy button feedback
+  document.getElementById("copy-demo").onclick = (e) => {
+    const b = e.currentTarget; b.textContent = "Copied"; b.classList.add("is-done");
+    setTimeout(() => { b.textContent = "Copy command"; b.classList.remove("is-done"); }, 1200);
+  };
+
+  // Drop zone behaviour (the README has this same snippet)
+  document.querySelectorAll("[data-drop]").forEach((zone) => {
+    const input = zone.querySelector("input[type=file]");
+    const title = zone.querySelector(".jt-drop__title");
+    ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("is-dragover"); }));
+    ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, () => zone.classList.remove("is-dragover")));
+    zone.addEventListener("drop", (e) => { e.preventDefault(); input.files = e.dataTransfer.files; input.dispatchEvent(new Event("change")); });
+    input.addEventListener("change", () => {
+      if (!input.files.length) return;
+      zone.classList.add("is-filled"); title.textContent = input.files[0].name;
+    });
+  });
+</script>
+</body>
+</html>
