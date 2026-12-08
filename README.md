@@ -54,8 +54,8 @@ Open `demo.html` in a browser to see every component in light and dark (use the 
 
 | Kind of tool | How | Why |
 | --- | --- | --- |
-| **Web tools with a URL** (hosted pages, the My Tools page) | `<link rel="stylesheet" href="…/tools.css">` | One copy; a fix reaches every tool. My Tools links the local file: `../Tool%20Design%20System/tools.css`. |
-| **Single-file Desktop HTML tools** (converters, Lingro importer) | Paste the whole of `tools.css` into a `<style>` block in the file's `<head>`. | They must work offline and be emailed as one file. The Roboto `@import` just falls back to the system font offline. |
+| **Web tools with a URL** (hosted pages, the My Tools page) | `<link rel="stylesheet" href="…/tools.css">` | One copy; a fix reaches every tool. My Tools links the local file: `../GitHub/tool-design-system/tools.css`. |
+| **Single-file local HTML tools** (converters, Lingro importer, in `~/Documents/My Tools/Pages/`) | Paste the whole of `tools.css` into a `<style>` block in the file's `<head>`. | They must work offline and be emailed as one file. The Roboto `@import` just falls back to the system font offline. |
 | **claude.ai artifacts** | Paste `tools.css` into a `<style>` block. | Artifacts can't load outside stylesheets reliably. |
 | **Flask apps** (Autojunction control panel) | Copy `tools.css` to `static/tools.css` and link `{{ url_for('static', filename='tools.css') }}`. | Works on a partner's EC2/Docker box with no internet assumptions. |
 | **Node apps** (Activity Studio) | Copy into the app's public/static folder, or link the hosted URL. | Same as Flask. |
