@@ -46,7 +46,7 @@ Open `demo.html` in a browser to see every component in light and dark (use the 
 </html>
 ```
 
-`class="jt"` on `<body>` turns on the base page styles (font, page colour, headings, links, code). Leave it off if you're adding components to a page that already has its own base styles.
+`class="jt"` on `<body>` turns on the base page styles (font, page color, headings, links, code). Leave it off if you're adding components to a page that already has its own base styles.
 
 ---
 
@@ -60,7 +60,7 @@ Open `demo.html` in a browser to see every component in light and dark (use the 
 | **Flask apps** (Autojunction control panel) | Copy `tools.css` to `static/tools.css` and link `{{ url_for('static', filename='tools.css') }}`. | Works on a partner's EC2/Docker box with no internet assumptions. |
 | **Node apps** (Activity Studio) | Copy into the app's public/static folder, or link the hosted URL. | Same as Flask. |
 
-**Pasted copies don't update themselves.** The version is on line 2 of `tools.css` (`v1.5`). When the file changes, re-paste it into tools you still use. Keep your tool's own CSS in a *separate* `<style>` block after it, so re-pasting is a clean swap.
+**Pasted copies don't update themselves.** The version is on line 2 of `tools.css` (`v1.6`). When the file changes, re-paste it into tools you still use. Keep your tool's own CSS in a *separate* `<style>` block after it, so re-pasting is a clean swap.
 
 ---
 
@@ -83,7 +83,7 @@ Use the variables, never hex values, so dark mode works automatically.
 
 **Theme:** follows the OS. Force one with `<html data-theme="light">` or `data-theme="dark"`.
 
-**Where the values come from:** Junction's design system (the "Junction" design system artifact and `_design-tokens.scss` in the Junction frontend). Junction has no dark theme, so the dark colours are derived here.
+**Where the values come from:** Junction's design system (the "Junction" design system artifact and `_design-tokens.scss` in the Junction frontend). Junction has no dark theme, so the dark colors are derived here.
 
 ---
 
@@ -99,7 +99,7 @@ Use the variables, never hex values, so dark mode works automatically.
 | File drop zone | `.jt-drop` › `input[type=file]`, `__icon`, `__title`, `__hint`; states `.is-dragover`, `.is-filled` | Snippet below. |
 | Table | `.jt-table-wrap` › `.jt-table` (`--compact`, `--striped`, `--stack`, `--grid`, `--admin` with `.jt-table-wrap--admin`, `tr.is-clickable`); `.jt-num` cells; `tr.is-selected`; `td.is-danger` / `is-warning` / `is-info` with a `.jt-cell__word` | Header sticks while scrolling. `--stack` turns rows into label/value lines on phones: give each `<td>` a `data-label`. `--grid` is a dense matrix whose header row and first column (`<th scope="row">`) stay put; a tinted cell always carries a word. Give a scrolling wrap `tabindex="0" role="region" aria-label`. |
 | Tag | `.jt-tag` (`--outline`, `--pill`), group with `.jt-tags` | Neutral labels: category, where it lives. `--pill` is the Admin's rounded pill, e.g. a reseller in a table. |
-| Badge | `.jt-badge` + `--info`, `--success`, `--warning`, `--danger`, `--brand` | Status: a dot plus a word. Never colour alone. |
+| Badge | `.jt-badge` + `--info`, `--success`, `--warning`, `--danger`, `--brand` | Status: a dot plus a word. Never color alone. |
 | Chip | `button.jt-chip[aria-pressed]` | Toggle filters. |
 | Alert | `.jt-alert` + `--success`, `--warning`, `--danger`, `--neutral`; `__icon`, `__body`, `__title` | Default is info. Use `role="alert"` for errors, `role="status"` otherwise. |
 | Dialog | `dialog.jt-dialog` › `form.jt-dialog__body` › `.jt-dialog__title`; backdrop uses `--jt-backdrop` | Open with `showModal()`. Use it for confirmations only. Snippet in `demo.html`. |
@@ -109,7 +109,7 @@ Use the variables, never hex values, so dark mode works automatically.
 | Page head and divider | `.jt-pagehead` › `__icon`, `__title`, `__actions`; then `hr.jt-divider` | The Admin page title: icon, a short title, actions on the right, a rule below. No subtitle. Use under breadcrumbs. |
 | App shell and rail | `.jt-shell` (`.is-collapsed`) › `nav.jt-rail` + `.jt-shell__main`; rail parts `__head`, `__title`, `__collapse`, `__search`, `__list`, `__item` (`.is-active` or `aria-current="page"`, `.is-drop`, `--quiet`), `__icon`, `__label`, `__count`, `__foot` | The Junction Admin layout: a charcoal left rail of sections. Collapses to icons; stacks on top on phones. Icons: link Material Symbols Outlined, as the Admin does. `.jt-shell__main` is white with 32px padding on its `.jt-page`, as in the Admin. Snippet in `demo.html`. |
 | Tabs | `.jt-tabs[role=tablist]` › `button.jt-tab[role=tab][aria-selected]`, `__count`; panels `.jt-tabpanel[hidden]` | Snippet in `demo.html`. |
-| Stat tile | `.jt-stats` › `.jt-stat` (`--success`, `--warning`, `--danger`), `__num`, `__label` | A count with a label, e.g. "12 need review". The label is the word; colour is extra. |
+| Stat tile | `.jt-stats` › `.jt-stat` (`--success`, `--warning`, `--danger`), `__num`, `__label` | A count with a label, e.g. "12 need review". The label is the word; color is extra. |
 | Extras | `.jt-note`, `.jt-kv` (a `<dl>`), `.jt-progress > span`, `.jt-empty`, `.jt-footer` | |
 | Layout helpers | `.jt-stack` (`--sm`, `--lg`), `.jt-row` (`--between`, `--end`), `.jt-grid`, `.jt-spacer` | |
 | Text helpers | `.jt-muted`, `.jt-small`, `.jt-mono`, `.jt-section-title`, `.jt-sr-only` | |
@@ -120,7 +120,7 @@ Use the variables, never hex values, so dark mode works automatically.
 <label class="jt-drop" data-drop>
   <input type="file" accept=".csv">
   <span class="jt-drop__icon" aria-hidden="true">↑</span>
-  <p class="jt-drop__title">Canvas gradebook CSV</p>
+  <p class="jt-drop__title">Canvas Gradebook CSV</p>
   <p class="jt-drop__hint">Drop a file here or click to choose</p>
 </label>
 
@@ -144,11 +144,11 @@ document.querySelectorAll("[data-drop]").forEach((zone) => {
 
 ## Rules of thumb
 
-- Sentence case for labels; buttons are verbs ("Convert", "Export CSV").
+- Title Case for any UI text that isn't a complete sentence: headings, buttons, labels, placeholders, column headers, tabs, badges ("New Data Pull", "Work in Progress", "Export CSV"). Lowercase short articles, conjunctions and prepositions (a, the, and, or, in, of, to) unless first or last. Complete sentences (hints, alert text, help, notes) stay in sentence case. Buttons are verbs ("Convert", "Export CSV").
 - One `jt-btn--primary` per screen, for the main action.
-- Status always has a word, not just a colour.
+- Status always has a word, not just a color.
 - Teal text uses `--jt-accent-text`; plain `--jt-teal` is too light for text on white.
-- Don't override component colours in a tool. If something's missing, add it to `tools.css` and bump the version.
+- Don't override component colors in a tool. If something's missing, add it to `tools.css` and bump the version.
 
 ## Changing the system
 
