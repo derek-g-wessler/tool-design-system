@@ -1,5 +1,5 @@
 /* =============================================================================
-   Tool Design System: tools.css  v1.0  (2026-12-05)
+   Tool Design System: tools.css  v1.4  (2026-12-15)
    One stylesheet for Derek's internal tools, in the Junction look.
 
    Sources: Junction "Junction" design system artifact (teal primary, Roboto,
@@ -36,6 +36,7 @@
   --jt-text-xl:     18px;   /* h4: card titles */
   --jt-text-2xl:    24px;   /* h3: section titles */
   --jt-text-3xl:    32px;   /* h2 / page title */
+  --jt-icon-md:     20px;   /* icon glyphs, e.g. rail icons (Admin size) */
   --jt-weight-regular: 400;
   --jt-weight-medium:  500;
   --jt-weight-semibold:600;
@@ -93,8 +94,20 @@
   --jt-danger-bg: #FFE2E4; --jt-danger-fg: #A70A2E; --jt-danger-line: #FF9FA7;
   --jt-danger:    #DE1135;   /* danger button fill, error text on white */
 
+  /* Side rail: the Junction Admin's left navigation (panel-admin styles/variables.css) */
+  --jt-rail-bg:          #3B3C3E;   /* Admin --app-sidebar-bg (neutral-70) */
+  --jt-rail-text:        #BCBCBD;
+  --jt-rail-text-strong: #FFFFFF;
+  --jt-rail-line:        rgba(255, 255, 255, 0.14);
+  --jt-rail-raised:      rgba(255, 255, 255, 0.06);  /* a panel on the rail */
+  --jt-rail-hover:       rgba(27, 28, 30, 0.35);
+  --jt-rail-active:      rgba(85, 186, 183, 0.14);   /* current item */
+  --jt-rail-active-line: #78D0CB;                    /* current item's left bar (Admin primary-40) */
+  --jt-rail-search:      rgba(27, 28, 30, 0.36);     /* search box ground (Admin neutral-a36) */
+
   --jt-shadow:    0 1px 2px rgba(0, 0, 0, 0.04);
   --jt-shadow-lg: 0 6px 18px rgba(0, 0, 0, 0.10);
+  --jt-backdrop: rgba(0, 0, 0, 0.35);
   color-scheme: light;
 }
 
@@ -112,7 +125,8 @@
     --jt-warning-bg:#2E2412; --jt-warning-fg:#FFD6A7; --jt-warning-line:#9F5A00;
     --jt-danger-bg:#331A1E;  --jt-danger-fg:#FFCACF;  --jt-danger-line:#A70A2E;
     --jt-danger:#FF6979;
-    --jt-shadow:0 1px 2px rgba(0,0,0,0.3); --jt-shadow-lg:0 8px 24px rgba(0,0,0,0.45);
+    --jt-rail-bg:#232427; --jt-rail-line:rgba(255,255,255,0.10);
+    --jt-shadow:0 1px 2px rgba(0,0,0,0.3); --jt-shadow-lg:0 8px 24px rgba(0,0,0,0.45); --jt-backdrop:rgba(0,0,0,0.6);
     color-scheme: dark;
   }
 }
@@ -128,7 +142,8 @@
   --jt-warning-bg:#2E2412; --jt-warning-fg:#FFD6A7; --jt-warning-line:#9F5A00;
   --jt-danger-bg:#331A1E;  --jt-danger-fg:#FFCACF;  --jt-danger-line:#A70A2E;
   --jt-danger:#FF6979;
-  --jt-shadow:0 1px 2px rgba(0,0,0,0.3); --jt-shadow-lg:0 8px 24px rgba(0,0,0,0.45);
+  --jt-rail-bg:#232427; --jt-rail-line:rgba(255,255,255,0.10);
+  --jt-shadow:0 1px 2px rgba(0,0,0,0.3); --jt-shadow-lg:0 8px 24px rgba(0,0,0,0.45); --jt-backdrop:rgba(0,0,0,0.6);
   color-scheme: dark;
 }
 
@@ -215,6 +230,10 @@ body.jt, .jt-root {
 .jt-btn--secondary { /* default look; class kept for clarity */ }
 .jt-btn--tertiary  { --_bg: var(--jt-surface-muted); --_line: transparent; }
 .jt-btn--ghost     { --_bg: transparent; --_line: transparent; --_fg: var(--jt-accent-text); }
+.jt-btn--link { --_bg: transparent; --_line: transparent; --_fg: var(--jt-link); min-height: 0; padding: 0; border: 0;
+                 justify-content: flex-start; line-height: 1.4; text-align: left; white-space: normal; }  /* a row's name that opens details */
+.jt-btn--link:hover, .jt-btn--link:active { box-shadow: none; text-decoration: underline; }
+.jt-btn--ghost-danger { --_bg: transparent; --_line: transparent; --_fg: var(--jt-danger-fg); }  /* Delete, Skip, Unmatch */
 .jt-btn--danger    { --_bg: var(--jt-danger); --_fg: #fff; --_line: var(--jt-danger); }
 :root[data-theme="dark"] .jt-btn--danger { --_fg: #331A1E; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .jt-btn--danger { --_fg: #331A1E; } }
@@ -287,6 +306,19 @@ body.jt, .jt-root {
 .jt-table td.jt-num, .jt-table th.jt-num { text-align: right; font-variant-numeric: tabular-nums; }
 .jt-table--compact th, .jt-table--compact td { padding: var(--jt-space-150) var(--jt-space-300); font-size: var(--jt-text-sm); }
 .jt-table--striped tbody tr:nth-child(even) td { background: var(--jt-surface-sunken); }
+/* Grid: a dense matrix (students by columns). Header row and first column stay put while it scrolls both ways.
+   Tint a cell with .is-danger / .is-warning / .is-info and always put a word in it with .jt-cell__word. */
+.jt-table--grid { width: auto; border-collapse: separate; border-spacing: 0; }
+.jt-table--grid th, .jt-table--grid td { white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+.jt-table--grid thead th { z-index: 2; vertical-align: bottom; white-space: normal; min-width: 5em; max-width: 9em;
+  font-size: var(--jt-text-xs); line-height: 1.2; }
+.jt-table--grid tbody th, .jt-table--grid thead th:first-child { position: sticky; left: 0; text-align: left; white-space: nowrap; max-width: none; }
+.jt-table--grid tbody th { z-index: 1; background: var(--jt-surface); font-weight: var(--jt-weight-medium); }
+.jt-table--grid thead th:first-child { z-index: 3; }
+.jt-table td.is-danger  { background: var(--jt-danger-bg);  color: var(--jt-danger-fg); }
+.jt-table td.is-warning { background: var(--jt-warning-bg); color: var(--jt-warning-fg); }
+.jt-table td.is-info    { background: var(--jt-info-bg);    color: var(--jt-info-fg); }
+.jt-cell__word { display: block; font-size: var(--jt-text-xs); font-weight: var(--jt-weight-semibold); }
 
 /* ----------------------------------------------------- Tag, badge, chip -- */
 /* Tag: neutral label (category, location). Badge: status with an intent. */
@@ -351,6 +383,18 @@ body.jt, .jt-root {
                  font-size: var(--jt-text-xs); background: var(--jt-surface-muted); color: var(--jt-text-muted); }
 .jt-tabpanel[hidden] { display: none; }
 
+/* ------------------------------------------------------------- Stat tile -- */
+/* A big number with a label. Group with .jt-stats. Intent colours the number only. */
+.jt-stats { display: grid; gap: var(--jt-space-300); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.jt-stat { background: var(--jt-surface); border: 1px solid var(--jt-border); border-radius: var(--jt-radius-lg);
+           padding: var(--jt-space-400) var(--jt-space-500); min-width: 0; }
+.jt-stat__num { display: block; font-size: var(--jt-text-2xl); font-weight: var(--jt-weight-semibold); line-height: 1.2;
+                font-variant-numeric: tabular-nums; color: var(--jt-text); }
+.jt-stat__label { display: block; margin-top: 2px; font-size: var(--jt-text-sm); color: var(--jt-text-muted); }
+.jt-stat--success .jt-stat__num { color: var(--jt-success-fg); }
+.jt-stat--warning .jt-stat__num { color: var(--jt-warning-fg); }
+.jt-stat--danger  .jt-stat__num { color: var(--jt-danger-fg); }
+
 /* --------------------------------------------------------- Small extras -- */
 .jt-empty { padding: var(--jt-space-1000) var(--jt-space-400); text-align: center; color: var(--jt-text-muted);
             border: 1px dashed var(--jt-border-strong); border-radius: var(--jt-radius-lg); }
@@ -363,6 +407,95 @@ body.jt, .jt-root {
 .jt-progress > span { display: block; height: 100%; background: var(--jt-teal); border-radius: inherit; }
 .jt-footer { margin-top: var(--jt-space-1000); padding-top: var(--jt-space-400); border-top: 1px solid var(--jt-border);
              color: var(--jt-text-muted); font-size: var(--jt-text-sm); }
+
+/* --------------------------------------------------------------- Dialog -- */
+/* <dialog class="jt-dialog"><form class="jt-dialog__body" method="dialog"><h2 class="jt-dialog__title">…</h2>…
+   <div class="jt-row jt-row--end">buttons</div></form></dialog>   Open with dialog.showModal(). */
+.jt-dialog { width: min(640px, 94vw); padding: 0; border: 1px solid var(--jt-border); border-radius: var(--jt-radius-lg);
+             background: var(--jt-surface); color: var(--jt-text); box-shadow: var(--jt-shadow-lg); }
+.jt-dialog::backdrop { background: var(--jt-backdrop); }
+.jt-dialog__body { display: flex; flex-direction: column; gap: var(--jt-space-400); padding: var(--jt-space-600); }
+.jt-dialog__title { margin: 0; font-size: var(--jt-text-xl); }
+
+/* ---------------------------------------------------- App shell + rail -- */
+/* The Junction Admin layout: a charcoal left rail of sections, the page beside it.
+   <div class="jt-shell">
+     <nav class="jt-rail">
+       <div class="jt-rail__head"><span class="jt-rail__title">My Tools</span>
+         <button class="jt-rail__collapse" aria-label="Collapse menu">«</button></div>
+       <label class="jt-rail__search"><input placeholder="Search"></label>
+       <ul class="jt-rail__list">
+         <li><a class="jt-rail__item is-active" href="#x" aria-current="page">
+           <span class="jt-rail__icon material-symbols-outlined" aria-hidden="true">database</span>
+           <span class="jt-rail__label">Data pulls</span><span class="jt-rail__count">5</span></a></li>
+       </ul>
+       <div class="jt-rail__foot">…jt-rail__item links…</div>
+     </nav>
+     <main class="jt-shell__main">…</main>
+   </div>
+   Add .is-collapsed to .jt-shell for the icon-only rail. Icons are optional: the Admin uses
+   Google's Material Symbols Outlined font (link it in the page's <head>). */
+.jt-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+.jt-shell.is-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
+.jt-shell__main { min-width: 0; }
+.jt-shell__main > .jt-page { margin-inline: 0; }
+
+.jt-rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+           background: var(--jt-rail-bg); color: var(--jt-rail-text); font-family: var(--jt-font); overflow: hidden; }
+.jt-rail__head { display: flex; align-items: center; justify-content: space-between; gap: var(--jt-space-200);
+                 padding: var(--jt-space-400) var(--jt-space-400) var(--jt-space-300); }
+.jt-rail__title { font-size: var(--jt-text-xl); font-weight: var(--jt-weight-medium); color: var(--jt-rail-text-strong);
+                  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-rail__collapse { flex: none; width: 40px; height: 40px; border: 0; border-radius: var(--jt-radius-sm); cursor: pointer;
+                     background: transparent; color: var(--jt-rail-text); font: inherit; font-size: var(--jt-icon-md); line-height: 1;
+                     transition: transform .2s ease-in-out; }
+.jt-rail__collapse:hover { background: var(--jt-rail-hover); }
+.jt-rail__search { display: flex; align-items: center; gap: var(--jt-space-200); margin: 0 var(--jt-space-400) var(--jt-space-300);
+                   padding: var(--jt-space-100) var(--jt-space-300); border-radius: var(--jt-radius-md); background: var(--jt-rail-search); }
+.jt-rail__search:focus-within { outline: 2px solid var(--jt-focus); }
+.jt-rail__search input { flex: 1; min-width: 0; height: 32px; border: 0; outline: 0; background: transparent;
+                         color: var(--jt-rail-text-strong); font: inherit; font-size: var(--jt-text-lg); }
+.jt-rail__search input::placeholder { color: var(--jt-rail-text); }
+.jt-rail__list { list-style: none; margin: 0; padding: var(--jt-space-200) 0; display: flex; flex-direction: column; gap: var(--jt-space-100);
+                 flex: 1; overflow: auto; border-top: 1px solid var(--jt-rail-line); }
+.jt-rail__item { display: flex; align-items: center; gap: var(--jt-space-400); width: calc(100% - var(--jt-space-200));
+                 margin-right: var(--jt-space-200); padding: 6px var(--jt-space-200) 6px var(--jt-space-500);
+                 border: 0; border-left: 4px solid transparent; border-radius: 0 var(--jt-radius-md) var(--jt-radius-md) 0;
+                 background: transparent; color: var(--jt-rail-text); font: inherit; font-size: var(--jt-text-lg);
+                 font-weight: var(--jt-weight-medium); line-height: 1.6; text-align: left; text-decoration: none; cursor: pointer; }
+.jt-rail__item:hover { background: var(--jt-rail-hover); }
+.jt-rail__item:focus-visible, .jt-rail__collapse:focus-visible { outline: 2px solid var(--jt-focus); outline-offset: -2px; }  /* the rail clips outside rings */
+.jt-rail__item.is-active, .jt-rail__item[aria-current="page"] { border-left-color: var(--jt-rail-active-line);
+                 background: var(--jt-rail-active); color: var(--jt-rail-text-strong); }
+.jt-rail__item.is-drop { outline: 2px dashed var(--jt-rail-active-line); outline-offset: -2px; }
+.jt-rail__item--quiet { font-weight: var(--jt-weight-regular); }
+.jt-rail__icon { flex: none; width: var(--jt-icon-md); overflow: hidden; font-size: var(--jt-icon-md); line-height: 1; }
+.jt-rail__label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-rail__count { flex: none; font-size: var(--jt-text-sm); font-weight: var(--jt-weight-regular); color: var(--jt-rail-text); }
+.jt-rail__foot { display: flex; flex-direction: column; gap: var(--jt-space-100); padding: var(--jt-space-200) 0;
+                 border-top: 1px solid var(--jt-rail-line); }
+
+.jt-shell.is-collapsed .jt-rail__head { flex-direction: column; padding-inline: var(--jt-space-200); }
+.jt-shell.is-collapsed .jt-rail__title, .jt-shell.is-collapsed .jt-rail__search,
+.jt-shell.is-collapsed .jt-rail__count { display: none; }
+.jt-shell.is-collapsed .jt-rail__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* still read aloud */
+.jt-shell.is-collapsed .jt-rail__collapse { transform: rotate(180deg); }
+.jt-shell.is-collapsed .jt-rail__item { width: 100%; margin: 0; padding: 12px 0; justify-content: center; border-radius: 0; }
+
+@media (max-width: 760px) {
+  .jt-shell, .jt-shell.is-collapsed { grid-template-columns: 1fr; }
+  .jt-rail { position: static; height: auto; }
+  .jt-rail__list { flex-direction: row; flex-wrap: wrap; }
+  .jt-rail__item { width: auto; }
+}
+
+/* Stacked table: on phones each row becomes label/value lines. Give each <td> a data-label. */
+@media (max-width: 600px) {
+  .jt-table--stack thead { display: none; }
+  .jt-table--stack tr { display: grid; padding-block: var(--jt-space-200); border-bottom: 1px solid var(--jt-border); }
+  .jt-table--stack td { display: flow-root; border: 0; padding: var(--jt-space-050) var(--jt-space-300) var(--jt-space-050) 7.5em; }
+  .jt-table--stack td::before { content: attr(data-label); float: left; width: 7em; margin-left: -7em; color: var(--jt-text-muted); }
+}
 
 @media (max-width: 600px) {
   .jt-page { padding: var(--jt-space-500) var(--jt-space-400) var(--jt-space-1000); }

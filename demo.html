@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tool Design System</title>
 <link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..500,0..1,0&display=block">
 <style>
   /* Demo-only layout helpers */
   .demo-section { scroll-margin-top: 16px; }
@@ -42,7 +43,7 @@
     <a class="jt-chip" href="#cards">Cards</a><a class="jt-chip" href="#forms">Inputs</a>
     <a class="jt-chip" href="#drop">File drop zone</a><a class="jt-chip" href="#tables">Table</a>
     <a class="jt-chip" href="#tags">Tags, badges, chips</a><a class="jt-chip" href="#alerts">Alerts</a>
-    <a class="jt-chip" href="#tabs">Tabs</a><a class="jt-chip" href="#extras">Extras</a>
+    <a class="jt-chip" href="#tabs">Tabs</a><a class="jt-chip" href="#rail">App shell and rail</a><a class="jt-chip" href="#extras">Extras</a>
   </nav>
 
   <!-- Tokens -->
@@ -96,6 +97,7 @@
         <button class="jt-btn">Secondary</button>
         <button class="jt-btn jt-btn--tertiary">Tertiary</button>
         <button class="jt-btn jt-btn--ghost">Ghost</button>
+        <button class="jt-btn jt-btn--ghost-danger">Delete</button>
         <button class="jt-btn jt-btn--danger">Delete</button>
         <button class="jt-btn jt-btn--primary" disabled>Disabled</button>
       </div>
@@ -103,6 +105,7 @@
         <button class="jt-btn jt-btn--primary jt-btn--sm">Small primary</button>
         <button class="jt-btn jt-btn--sm">Small</button>
         <button class="jt-btn jt-btn--sm" id="copy-demo">Copy command</button>
+        <button class="jt-btn jt-btn--link" type="button">Link button (a row name)</button>
         <a class="jt-btn jt-btn--sm" href="#buttons">Link as button</a>
         <button class="jt-btn jt-btn--icon jt-btn--sm" aria-label="Settings">⚙</button>
         <button class="jt-btn jt-btn--lg jt-btn--primary">Large</button>
@@ -205,6 +208,18 @@
   </section>
 
   <!-- Table -->
+  <section class="demo-section" id="dialog">
+    <h2>Dialog</h2>
+    <button class="jt-btn" type="button" onclick="document.getElementById('demo-dlg').showModal()">Open dialog</button>
+    <dialog class="jt-dialog" id="demo-dlg">
+      <form class="jt-dialog__body" method="dialog">
+        <h2 class="jt-dialog__title">Log a bug</h2>
+        <div class="jt-field"><label class="jt-label" for="dd-t">Short title</label><input class="jt-input" id="dd-t"></div>
+        <div class="jt-row jt-row--end"><button class="jt-btn" value="cancel">Cancel</button><button class="jt-btn jt-btn--primary" value="ok">Save</button></div>
+      </form>
+    </dialog>
+  </section>
+
   <section class="demo-section" id="tables">
     <h2>Table</h2>
     <p class="jt-muted">Wrap in <code>.jt-table-wrap</code> for the border and horizontal scroll. Numbers right-aligned with <code>.jt-num</code>.</p>
@@ -216,6 +231,17 @@
           <tr class="is-selected"><td>Ben Okafor</td><td>Spanish 101</td><td class="jt-num">78</td><td><span class="jt-badge jt-badge--info">Selected</span></td></tr>
           <tr><td>Chen Li</td><td>Spanish 102</td><td class="jt-num">—</td><td><span class="jt-badge jt-badge--warning">No score</span></td></tr>
           <tr><td>Dana Park</td><td>—</td><td class="jt-num">—</td><td><span class="jt-badge jt-badge--danger">Not in Canvas</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="jt-muted">Grid: <code>.jt-table--grid</code> for a dense matrix. The header row and first column stay put. Tinted cells always carry a word.</p>
+    <div class="jt-table-wrap" tabindex="0" role="region" aria-label="Example gradebook grid">
+      <table class="jt-table jt-table--compact jt-table--grid">
+        <thead><tr><th scope="col">Student</th><th scope="col">Quiz 1</th><th scope="col">Quiz 2</th><th scope="col">Chapter 3 Assessment</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Student 01</th><td>8</td><td class="is-danger">28<span class="jt-cell__word">LMS 0</span></td><td>12</td></tr>
+          <tr><th scope="row">Student 02</th><td>7</td><td>26</td><td class="is-warning">3<span class="jt-cell__word">No column</span></td></tr>
+          <tr><th scope="row">Student 03</th><td class="is-info">9<span class="jt-cell__word">LMS only</span></td><td>27</td><td>11</td></tr>
         </tbody>
       </table>
     </div>
@@ -271,6 +297,35 @@
   </section>
 
   <!-- Extras -->
+  <section class="demo-section" id="stats">
+    <h2>Stat tiles</h2>
+    <div class="jt-stats">
+      <div class="jt-stat jt-stat--success"><span class="jt-stat__num">42</span><span class="jt-stat__label">matched automatically</span></div>
+      <div class="jt-stat jt-stat--warning"><span class="jt-stat__num">3</span><span class="jt-stat__label">need review</span></div>
+      <div class="jt-stat jt-stat--danger"><span class="jt-stat__num">1</span><span class="jt-stat__label">no suggestion found</span></div>
+      <div class="jt-stat"><span class="jt-stat__num">6</span><span class="jt-stat__label">columns mapped</span></div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="rail">
+    <h2>App shell and rail</h2>
+    <p class="jt-muted">The Junction Admin layout. In a real page <code>.jt-shell</code> fills the window; here it's boxed to 360px. The arrow collapses the rail to icons. Icons use Google's Material Symbols Outlined font, like the Admin.</p>
+    <div class="jt-shell" id="demo-shell" style="min-height:360px;border:1px solid var(--jt-border);border-radius:var(--jt-radius-lg);overflow:hidden">
+      <nav class="jt-rail" style="height:360px" aria-label="Demo sections">
+        <div class="jt-rail__head"><span class="jt-rail__title">My Tools</span>
+          <button class="jt-rail__collapse" type="button" aria-label="Collapse menu" onclick="const c=document.getElementById('demo-shell').classList.toggle('is-collapsed'); this.setAttribute('aria-label', c ? 'Expand menu' : 'Collapse menu')">«</button></div>
+        <label class="jt-rail__search"><span class="jt-sr-only">Search</span><input placeholder="Search..."></label>
+        <ul class="jt-rail__list">
+          <li><a class="jt-rail__item" href="#rail"><span class="jt-rail__icon material-symbols-outlined" aria-hidden="true">school</span><span class="jt-rail__label">Junction tools</span><span class="jt-rail__count">10</span></a></li>
+          <li><a class="jt-rail__item is-active" href="#rail" aria-current="page"><span class="jt-rail__icon material-symbols-outlined" aria-hidden="true">database</span><span class="jt-rail__label">Data pulls</span><span class="jt-rail__count">5</span></a></li>
+          <li><a class="jt-rail__item" href="#rail"><span class="jt-rail__icon material-symbols-outlined" aria-hidden="true">build</span><span class="jt-rail__label">Productivity</span><span class="jt-rail__count">2</span></a></li>
+        </ul>
+        <div class="jt-rail__foot"><button class="jt-rail__item jt-rail__item--quiet" type="button"><span class="jt-rail__icon material-symbols-outlined" aria-hidden="true">add</span><span class="jt-rail__label">New group</span></button></div>
+      </nav>
+      <div class="jt-shell__main" style="padding:var(--jt-space-600)"><h3>Data pulls</h3><p class="jt-muted">The page for the selected rail item goes here.</p></div>
+    </div>
+  </section>
+
   <section class="demo-section" id="extras">
     <h2>Extras</h2>
     <p class="jt-muted">Note, key–value list, progress bar, empty state and footer.</p>
@@ -284,7 +339,7 @@
     </div>
   </section>
 
-  <footer class="jt-footer">tools.css v1.0 · Junction look · edit tokens at the top of the file.</footer>
+  <footer class="jt-footer">tools.css v1.2 · Junction look · edit tokens at the top of the file.</footer>
 </main>
 
 <script>
