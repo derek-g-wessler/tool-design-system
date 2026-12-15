@@ -309,7 +309,7 @@
 
   <section class="demo-section" id="rail">
     <h2>App shell and rail</h2>
-    <p class="jt-muted">The Junction Admin layout. In a real page <code>.jt-shell</code> fills the window; here it's boxed to 360px. The arrow collapses the rail to icons. Icons use Google's Material Symbols Outlined font, like the Admin.</p>
+    <p class="jt-muted">The Junction Admin layout: breadcrumbs across the top, an icon and short title with the actions beside it, a rule, then an Admin table (<code>.jt-table--admin</code>; the head and even rows use <code>--jt-stripe</code>, the title <code>--jt-text-page</code>, its icon <code>--jt-icon-lg</code>). A page in this layout without the rail uses <code>&lt;body class="jt jt--white"&gt;</code>. In a real page <code>.jt-shell</code> fills the window; here it's boxed to 360px. The arrow collapses the rail to icons. Icons use Google's Material Symbols Outlined font, like the Admin.</p>
     <div class="jt-shell" id="demo-shell" style="min-height:360px;border:1px solid var(--jt-border);border-radius:var(--jt-radius-lg);overflow:hidden">
       <nav class="jt-rail" style="height:360px" aria-label="Demo sections">
         <div class="jt-rail__head"><span class="jt-rail__title">My Tools</span>
@@ -322,7 +322,20 @@
         </ul>
         <div class="jt-rail__foot"><button class="jt-rail__item jt-rail__item--quiet" type="button"><span class="jt-rail__icon material-symbols-outlined" aria-hidden="true">add</span><span class="jt-rail__label">New group</span></button></div>
       </nav>
-      <div class="jt-shell__main" style="padding:var(--jt-space-600)"><h3>Data pulls</h3><p class="jt-muted">The page for the selected rail item goes here.</p></div>
+      <div class="jt-shell__main" style="padding:var(--jt-space-600)">
+        <nav class="jt-crumbs" aria-label="Breadcrumb"><ol><li><a href="#rail">My Tools</a></li><li><span aria-current="page">Data pulls</span></li></ol></nav>
+        <header class="jt-pagehead"><span class="jt-pagehead__icon material-symbols-outlined" aria-hidden="true">database</span>
+          <h3 class="jt-pagehead__title">Data pulls</h3>
+          <div class="jt-pagehead__actions"><button class="jt-btn jt-btn--sm" type="button">Edit group</button><button class="jt-btn jt-btn--primary jt-btn--sm" type="button" disabled>Save</button></div></header>
+        <hr class="jt-divider">
+        <div class="jt-table-wrap jt-table-wrap--admin"><table class="jt-table jt-table--admin jt-table--stack">
+          <thead><tr><th>Name</th><th>Reseller</th><th>Cadence</th><th>Open</th></tr></thead>
+          <tbody>
+            <tr class="is-clickable"><td data-label="Tool"><a href="#rail">CUP registrations</a></td><td><span class="jt-tag jt-tag--pill">Cambridge University Press</span></td><td>Monthly</td><td><a class="jt-btn jt-btn--sm" href="#rail">Open report</a></td></tr>
+            <tr class="is-clickable"><td data-label="Tool"><a href="#rail">Lingro course data</a></td><td><span class="jt-tag jt-tag--pill">Lingro Learning</span></td><td>Feb, Jul, Oct</td><td><a class="jt-btn jt-btn--sm" href="#rail">Latest run</a></td></tr>
+            <tr class="is-clickable"><td data-label="Tool"><a href="#rail">OUP AI chat reports</a></td><td><span class="jt-tag jt-tag--pill">Oxford University Press</span></td><td>As needed</td><td><a class="jt-btn jt-btn--sm" href="#rail">Latest run</a></td></tr>
+          </tbody></table></div>
+      </div>
     </div>
   </section>
 
@@ -339,7 +352,7 @@
     </div>
   </section>
 
-  <footer class="jt-footer">tools.css v1.2 · Junction look · edit tokens at the top of the file.</footer>
+  <footer class="jt-footer">tools.css v1.5 · Junction look · edit tokens at the top of the file.</footer>
 </main>
 
 <script>
@@ -355,7 +368,7 @@
   themeTabs.forEach((b) => b.onclick = () => setTheme(b.dataset.themeSet));
 
   // Swatches read the live token values, so they show the current theme.
-  const TOKENS = ["bg","surface","surface-sunken","surface-muted","text","text-2","text-muted","text-disabled","border","border-strong",
+  const TOKENS = ["bg","surface","surface-sunken","surface-muted","text","text-2","text-muted","text-disabled","border","border-strong","stripe",
     "accent","on-accent","accent-text","accent-soft","link","focus","teal","magenta",
     "info-bg","info-fg","success-bg","success-fg","warning-bg","warning-fg","danger-bg","danger-fg","danger"];
   function drawSwatches() {

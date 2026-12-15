@@ -1,5 +1,5 @@
 /* =============================================================================
-   Tool Design System: tools.css  v1.4  (2026-12-15)
+   Tool Design System: tools.css  v1.5  (2026-12-15)
    One stylesheet for Derek's internal tools, in the Junction look.
 
    Sources: Junction "Junction" design system artifact (teal primary, Roboto,
@@ -36,7 +36,9 @@
   --jt-text-xl:     18px;   /* h4: card titles */
   --jt-text-2xl:    24px;   /* h3: section titles */
   --jt-text-3xl:    32px;   /* h2 / page title */
+  --jt-text-page:   20px;   /* Admin page title, beside its icon */
   --jt-icon-md:     20px;   /* icon glyphs, e.g. rail icons (Admin size) */
+  --jt-icon-lg:     24px;   /* page title icon (Admin size) */
   --jt-weight-regular: 400;
   --jt-weight-medium:  500;
   --jt-weight-semibold:600;
@@ -79,6 +81,7 @@
   --jt-border:        #D5D6D8;  /* card and table lines */
   --jt-border-strong: #BCBCBD;  /* input and secondary-button borders */
   --jt-hover:         rgba(27, 28, 30, 0.06);
+  --jt-stripe:        rgba(154, 160, 166, 0.08);  /* Admin table head and even rows (neutral-a8) */
   --jt-press:         rgba(27, 28, 30, 0.14);
 
   --jt-accent:        var(--jt-teal-30);   /* primary fill */
@@ -171,6 +174,7 @@ body.jt, .jt-root {
 :where(.jt) :focus-visible { outline: 2px solid var(--jt-focus); outline-offset: 2px; }
 
 /* ---------------------------------------------------------------- Layout -- */
+body.jt.jt--white { background: var(--jt-surface); }   /* Admin-style pages sit on white, not the grey ground */
 .jt-page { max-width: var(--jt-page-max); margin: 0 auto; padding: var(--jt-space-800) var(--jt-space-600) var(--jt-space-1600); }
 .jt-page--narrow { max-width: 760px; }
 .jt-page--wide   { max-width: 1440px; }
@@ -275,6 +279,9 @@ body.jt, .jt-root {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239C9C9E' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); }
 .jt-check { display: inline-flex; align-items: center; gap: var(--jt-space-200); cursor: pointer; font-size: var(--jt-text-md); }
 .jt-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--jt-teal-70); }
+/* Fieldset: a group of checks or radios with a .jt-label legend. */
+.jt-fieldset { display: flex; flex-direction: column; gap: var(--jt-space-100); min-width: 0; margin: 0; padding: 0; border: 0; }
+.jt-fieldset > legend { padding: 0; margin-bottom: var(--jt-space-100); }
 .jt-form-grid { display: grid; gap: var(--jt-space-400); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 
 /* ------------------------------------------------------- File drop zone -- */
@@ -335,6 +342,7 @@ body.jt, .jt-root {
 .jt-badge--danger  { background: var(--jt-danger-bg);  color: var(--jt-danger-fg); }
 .jt-badge--brand   { background: var(--jt-accent-soft); color: var(--jt-accent-text); }
 .jt-tag--outline { background: transparent; border-color: var(--jt-border-strong); }
+.jt-tag--pill { border-radius: var(--jt-radius-full); padding-inline: var(--jt-space-300); }  /* Admin pill, e.g. a reseller */
 .jt-tags { display: flex; flex-wrap: wrap; gap: var(--jt-space-150); }
 /* Chip: a toggle filter. Use <button class="jt-chip" aria-pressed="false">. */
 .jt-chip {
@@ -417,6 +425,47 @@ body.jt, .jt-root {
 .jt-dialog__body { display: flex; flex-direction: column; gap: var(--jt-space-400); padding: var(--jt-space-600); }
 .jt-dialog__title { margin: 0; font-size: var(--jt-text-xl); }
 
+/* ------------------------------------------------- Breadcrumbs (Admin) -- */
+/* Across the top of every page. The last item is the current page.
+   <nav class="jt-crumbs" aria-label="Breadcrumb"><ol>
+     <li><a href="#/">My Tools</a></li><li><a href="#/g/x">Data pulls</a></li>
+     <li><span aria-current="page">CUP registrations</span></li></ol></nav> */
+.jt-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jt-space-100); list-style: none; margin: 0; padding: 0;
+                font-size: var(--jt-text-md); line-height: 1.6; }
+.jt-crumbs li { display: flex; align-items: center; gap: var(--jt-space-100); min-width: 0; }
+.jt-crumbs li + li::before { content: ">"; content: ">" / ""; color: var(--jt-text-disabled); user-select: none; }
+.jt-crumbs a { color: var(--jt-text-muted); text-decoration: none; }
+.jt-crumbs a:hover { color: var(--jt-text-2); text-decoration: underline; }
+.jt-crumbs a:focus-visible { outline: 2px solid var(--jt-focus); outline-offset: 2px; border-radius: 2px; }
+.jt-crumbs [aria-current="page"] { color: var(--jt-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------------------------------------- Page head + divider (Admin) -- */
+/* Icon and short title on the left, the page's actions on the right, a rule below. No subtitle.
+   <header class="jt-pagehead"><span class="jt-pagehead__icon material-symbols-outlined" aria-hidden="true">database</span>
+     <h1 class="jt-pagehead__title">Data pulls</h1><div class="jt-pagehead__actions">…buttons…</div></header>
+   <hr class="jt-divider"> */
+.jt-pagehead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jt-space-200) var(--jt-space-400);
+               min-height: var(--jt-control-h); margin-top: var(--jt-space-200); color: var(--jt-text); }
+.jt-pagehead__icon { flex: none; font-size: var(--jt-icon-lg); line-height: 1; }
+.jt-pagehead__title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--jt-text-page); font-weight: var(--jt-weight-medium); line-height: 1.5; }
+.jt-pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jt-space-200); }
+.jt-divider { display: block; width: 100%; height: 1px; margin: var(--jt-space-400) 0; padding: 0; border: 0; border-top: 1px solid var(--jt-border-strong); }
+
+/* Admin table: thin border, small radius, tinted head, striped rows, no row lines.
+   <div class="jt-table-wrap jt-table-wrap--admin"><table class="jt-table jt-table--admin">…
+   Add .is-clickable to a <tr> that opens a record when clicked. */
+.jt-table-wrap--admin { border-color: var(--jt-surface-muted); border-radius: var(--jt-radius-sm); }
+.jt-table--admin th, .jt-table--admin td { border-bottom: 0; vertical-align: middle; }
+.jt-table--admin thead th { padding: var(--jt-space-200) var(--jt-space-400); background: var(--jt-stripe); color: var(--jt-text);
+                            font-size: var(--jt-text-md); line-height: 1.7; border-bottom: 1px solid var(--jt-surface-muted); }
+.jt-table--admin td { padding: 10px var(--jt-space-400); color: var(--jt-text-2); line-height: 1.7; }
+.jt-table--admin tbody tr:nth-child(even) td { background: var(--jt-stripe); }
+.jt-table--admin tbody tr:hover td { background: var(--jt-hover); }
+.jt-table--admin tr.is-clickable { cursor: pointer; }
+.jt-table--admin tr.is-clickable a:not(.jt-btn) { color: var(--jt-text); font-weight: var(--jt-weight-medium); text-decoration: none; }  /* the row's name */
+.jt-table--admin tr.is-clickable:hover a:not(.jt-btn) { text-decoration: underline; }
+.jt-table--admin tr.is-clickable:focus-within td { background: var(--jt-accent-soft); }  /* keyboard cue for the row */
+
 /* ---------------------------------------------------- App shell + rail -- */
 /* The Junction Admin layout: a charcoal left rail of sections, the page beside it.
    <div class="jt-shell">
@@ -437,8 +486,8 @@ body.jt, .jt-root {
    Google's Material Symbols Outlined font (link it in the page's <head>). */
 .jt-shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
 .jt-shell.is-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
-.jt-shell__main { min-width: 0; }
-.jt-shell__main > .jt-page { margin-inline: 0; }
+.jt-shell__main { min-width: 0; background: var(--jt-surface); }   /* Admin pages sit on white */
+.jt-shell__main > .jt-page { margin-inline: 0; padding: var(--jt-space-800); }
 
 .jt-rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
            background: var(--jt-rail-bg); color: var(--jt-rail-text); font-family: var(--jt-font); overflow: hidden; }
